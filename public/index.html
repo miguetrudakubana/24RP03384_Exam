@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RP Musanze - Employee Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>RP Musanze - Employee Registration</h1>
+        </header>
+
+        <form id="employeeForm">
+            <input type="hidden" id="employeeId">
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="employeeCode">Employee Code</label>
+                    <input type="text" id="employeeCode" placeholder="e.g. RPM-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" id="lastname" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label><input type="radio" name="gender" value="Female" required> Female</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateofbirth">Date of Birth</label>
+                    <input type="date" id="dateofbirth" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="+250 78..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Electrical & Electronics">Electrical & Electronics</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Agriculture & Food Processing">Agriculture & Food Processing</option>
+                        <option value="Hospitality & Tourism">Hospitality & Tourism</option>
+                        <option value="Administration & Finance">Administration & Finance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="position">Position</label>
+                    <input type="text" id="position" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Salary (RWF)</label>
+                    <input type="number" id="salary" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hireddate">Hired Date</label>
+                    <input type="date" id="hireddate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" placeholder="District, Sector, Cell" required>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="btnSave" class="btn btn-save">Save</button>
+                <button type="button" id="btnUpdate" class="btn btn-update" disabled>Update</button>
+                <button type="button" id="btnClear" class="btn btn-clear">Clear</button>
+            </div>
+        </form>
+
+        <div id="alertBox" class="alert hidden"></div>
+
+        <div class="search-area">
+            <input type="text" id="searchInput" placeholder="Search by Code, Name, Department, or Position...">
+            <button type="button" id="btnSearch" class="btn btn-search">Search</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Full Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                    <!-- Rows populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
